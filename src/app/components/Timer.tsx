@@ -4,21 +4,24 @@ import React, { useState, useEffect, useRef } from 'react';
 import TimeDisplay from './TimeDisplay';
 import TimerControl from './TimerControl';
 import PomodoroCounter from './PomodoroCounter';
+import { SessionType } from '../types';
 
-type SessionType = 'work' | 'shortBreak' | 'longBreak';
+//type SessionType = 'work' | 'shortBreak' | 'longBreak';
 
 type TimerProps = {
     onTimeChange?: (time: number) => void;
     workDuration?: number;
     shortBreakDuration?: number;
     longBreakDuration?: number;
+    onSessionChange?: (session: SessionType) => void;
 };
 
 const Timer: React.FC<TimerProps> = ({
     onTimeChange,
     workDuration = 25 * 60,
     shortBreakDuration = 5 * 60,
-    longBreakDuration = 15 * 60
+    longBreakDuration = 15 * 60,
+    onSessionChange,
 }) => {
     const [currentSession, setCurrentSession] = useState<SessionType>('work')
     const [completedPomodoros, setCompletedPomodoros] = useState(0);
@@ -39,6 +42,7 @@ const Timer: React.FC<TimerProps> = ({
 
     const handleSessionComplete = () => {
         setIsRunning(false);
+
         if (currentSession === 'work') {
             const newCompletedPomodoros = completedPomodoros + 1;
             setCompletedPomodoros(newCompletedPomodoros);
@@ -46,13 +50,17 @@ const Timer: React.FC<TimerProps> = ({
             if (newCompletedPomodoros % 4 === 0) {
                 setCurrentSession('longBreak');
                 setTime(longBreakDuration);
+                onSessionChange?.('longBreak');
+                
             } else {
                 setCurrentSession('shortBreak');
                 setTime(shortBreakDuration);
+                onSessionChange?.('shortBreak');
             }
         } else {
             setCurrentSession('work');
             setTime(workDuration);
+            onSessionChange?.('work');
         }
     }
 
@@ -60,20 +68,20 @@ const Timer: React.FC<TimerProps> = ({
         if (time === 0 && isRunning) {
             handleSessionComplete();
         }
-    })
+    });
 
     useEffect(() => { // Timer update
         if (isRunning) {
             intervalRef.current = setInterval(() => { //This runs every 1000ms.
                 setTime(prevTime => {
                     const newTime = Math.max(0, prevTime - 1);
-                    onTimeChange?.(newTime);
+                    onTimeChange?.(newTime); //Updates the prop for usage in parent components.
                     if (newTime === 0) {
                         setIsRunning(false);
                     }
                     return newTime;
                 });
-            }, 100);
+            }, 1000);
         } else {
             if (intervalRef.current) {
                 clearInterval(intervalRef.current);
@@ -101,7 +109,7 @@ const Timer: React.FC<TimerProps> = ({
     }
 
     return (
-        <div className="flex flex-col items-center space-y-4 rounded-xs m-4 p-9">
+        <div className="flex flex-col space-y-4 rounded-xs m-4 p-9 justify-center min-h-screen">
             <TimeDisplay time={time} />
             <TimerControl
                 isRunning={isRunning}
