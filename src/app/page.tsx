@@ -23,7 +23,7 @@ export default function Home() {
     };
 
     return (
-        <div className={`font-sans min-h-screen p-8 pb-20 gap-16 sm:p-20 transition-colors duration-700 ease-in-out ${backgroundColour} flex flex-col items-center justify-start`}>
+        <div className={`font-sans min-h-screen transition-colors duration-700 ease-in-out ${backgroundColour} flex flex-col items-center justify-items-center `}>
             <Timer
             workDuration={workDuration}
             shortBreakDuration={shortBreakDuration}

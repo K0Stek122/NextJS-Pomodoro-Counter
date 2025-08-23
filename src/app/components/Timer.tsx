@@ -109,7 +109,7 @@ const Timer: React.FC<TimerProps> = ({
     }
 
     return (
-        <div className="flex flex-col space-y-4 rounded-xs m-4 p-9 justify-center min-h-screen">
+        <div className="flex flex-col space-y-4 rounded-xs m-4 justify-center min-h-screen items-center">
             <TimeDisplay time={time} />
             <TimerControl
                 isRunning={isRunning}
