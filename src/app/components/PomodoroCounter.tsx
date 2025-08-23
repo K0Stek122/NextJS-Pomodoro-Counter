@@ -16,7 +16,7 @@ const PomodoroCounter: React.FC<PomodoroCounterProps> = ({ currentPhase, pomodor
             <h1 className="max-w-xs w-50">
                 Current Phase: {currentPhase.charAt(0).toUpperCase() + currentPhase.match(/[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+/g)?.join(' ').slice(1)}
             </h1>
-            <h1>Pomodoros Completed: </h1>
+            <h1>Pomodoros Completed: {pomodoroCount}</h1>
             <h1 className="max-w-xs w-50 break-words">{calculatePomodoros()}</h1>
         </div>
     );
